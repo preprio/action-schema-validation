@@ -29,7 +29,7 @@ on:
 
 jobs:
   validate-prepr-schema:
-    uses: preprio/action-schema-validation/.github/workflows/prepr-schema-validation.yml@v1.0.22
+    uses: preprio/action-schema-validation/.github/workflows/prepr-schema-validation.yml@v1.0.23
 ```
 
 ## Scope of this workflow
@@ -66,7 +66,7 @@ on:
 
 jobs:
   validate:
-    uses: preprio/action-schema-validation/.github/workflows/prepr-schema-validation.yml@v1.0.22
+    uses: preprio/action-schema-validation/.github/workflows/prepr-schema-validation.yml@v1.0.23
 
   notify:
     runs-on: ubuntu-latest

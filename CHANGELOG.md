@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-03-05 revision #23
+
+This is a non-breaking revision of the existing `2026-03-05` schema version. Released on 11 December 2026.
+
+- Added bold, italic, underline, and link heading formatting options to the `accept` lists for ElementBox and HTML-enabled Text fields.
+
 ## 2026-03-05 revision #22
 
 This is a non-breaking revision of the existing `2026-03-05` schema version. Released on 16 November 2026.
