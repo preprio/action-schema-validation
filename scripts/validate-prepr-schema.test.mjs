@@ -12,6 +12,18 @@ ajv.addSchema(schema);
 const validateField = ajv.getSchema(`${schema.$id}#/definitions/Field`);
 const validateReference = ajv.getSchema(`${schema.$id}#/definitions/TypeReference`);
 
+test('Text HTML editors and ElementBox accept heading formatting options', () => {
+  const accept = ['heading_bold', 'heading_italic', 'heading_underline', 'heading_link'];
+  const fields = [
+    { type: 'Text', appearance: 'html_editor', no_html: false, body: 'Example', api_id: 'example' },
+    { type: 'ElementBox' },
+  ];
+  for (const field of fields) {
+    assert.equal(validateField({ ...field, accept }), true, field.type);
+    assert.equal(validateField({ ...field, accept: ['heading_unknown'] }), false, field.type);
+  }
+});
+
 test('AI properties and Color default_value are optional nullable strings', () => {
   assert.equal(validateField({ type: 'Color' }), true);
   for (const property of ['ai_purpose', 'ai_use_when', 'ai_avoid_when', 'ai_expected_content', 'ai_examples', 'default_value']) {
